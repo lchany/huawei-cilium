@@ -202,6 +202,26 @@ const (
 	// the number of API calls to AlibabaCloud ECS service.
 	AlibabaCloudReleaseExcessIPs = "alibaba-cloud-release-excess-ips"
 
+	// HuaweiCloud options
+
+	// HuaweiCloudAccessKey is the access key for HuaweiCloud API authentication
+	HuaweiCloudAccessKey = "huawei-cloud-access-key"
+
+	// HuaweiCloudSecretKey is the secret key for HuaweiCloud API authentication
+	HuaweiCloudSecretKey = "huawei-cloud-secret-key"
+
+	// HuaweiCloudProjectID is the project ID for HuaweiCloud API
+	HuaweiCloudProjectID = "huawei-cloud-project-id"
+
+	// HuaweiCloudRegion is the region for HuaweiCloud API
+	HuaweiCloudRegion = "huawei-cloud-region"
+
+	// HuaweiCloudVPCID is the VPC ID for HuaweiCloud ENI IPAM
+	HuaweiCloudVPCID = "huawei-cloud-vpc-id"
+
+	// HuaweiCloudEndpoint is the optional custom endpoint for HuaweiCloud API (e.g. for private cloud)
+	HuaweiCloudEndpoint = "huawei-cloud-endpoint"
+
 	// ProxyIdleTimeoutSeconds is the idle timeout for proxy connections to upstream clusters
 	ProxyIdleTimeoutSeconds = "proxy-idle-timeout-seconds"
 
@@ -386,6 +406,26 @@ type OperatorConfig struct {
 	// the number of API calls to AlibabaCloud ECS service.
 	AlibabaCloudReleaseExcessIPs bool
 
+	// HuaweiCloud options
+
+	// HuaweiCloudAccessKey is the access key for HuaweiCloud API authentication
+	HuaweiCloudAccessKey string
+
+	// HuaweiCloudSecretKey is the secret key for HuaweiCloud API authentication
+	HuaweiCloudSecretKey string
+
+	// HuaweiCloudProjectID is the project ID for HuaweiCloud API
+	HuaweiCloudProjectID string
+
+	// HuaweiCloudRegion is the region for HuaweiCloud API
+	HuaweiCloudRegion string
+
+	// HuaweiCloudVPCID is the VPC ID for HuaweiCloud ENI IPAM
+	HuaweiCloudVPCID string
+
+	// HuaweiCloudEndpoint is the optional custom API endpoint for HuaweiCloud
+	HuaweiCloudEndpoint string
+
 	// EnableGatewayAPI enables support of Gateway API
 	EnableGatewayAPI bool
 
@@ -486,6 +526,15 @@ func (c *OperatorConfig) Populate(vp *viper.Viper) {
 
 	c.AlibabaCloudVPCID = vp.GetString(AlibabaCloudVPCID)
 	c.AlibabaCloudReleaseExcessIPs = vp.GetBool(AlibabaCloudReleaseExcessIPs)
+
+	// HuaweiCloud options
+
+	c.HuaweiCloudAccessKey = vp.GetString(HuaweiCloudAccessKey)
+	c.HuaweiCloudSecretKey = vp.GetString(HuaweiCloudSecretKey)
+	c.HuaweiCloudProjectID = vp.GetString(HuaweiCloudProjectID)
+	c.HuaweiCloudRegion = vp.GetString(HuaweiCloudRegion)
+	c.HuaweiCloudVPCID = vp.GetString(HuaweiCloudVPCID)
+	c.HuaweiCloudEndpoint = vp.GetString(HuaweiCloudEndpoint)
 
 	// Option maps and slices
 
