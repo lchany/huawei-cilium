@@ -1,0 +1,53 @@
+华为云 SDK 模块版本: github.com/huaweicloud/huaweicloud-sdk-go-v3@v0.1.189
+
+来源文件 1:
+/home/lchych/go/pkg/mod/github.com/huaweicloud/huaweicloud-sdk-go-v3@v0.1.189/services/vpc/v3/model/model_sub_network_interface.go
+struct: SubNetworkInterface
+字段列表:
+- Id (json:"id")
+- VirsubnetId (json:"virsubnet_id")
+- PrivateIpAddress (json:"private_ip_address")
+- Ipv6IpAddress (json:"ipv6_ip_address")
+- MacAddress (json:"mac_address")
+- ParentDeviceId (json:"parent_device_id")
+- ParentId (json:"parent_id")
+- Description (json:"description")
+- VpcId (json:"vpc_id")
+- VlanId (json:"vlan_id")
+- SecurityGroups (json:"security_groups")
+- Tags (json:"tags")
+- ProjectId (json:"project_id")
+- CreatedAt (json:"created_at")
+- AllowedAddressPairs (json:"allowed_address_pairs")
+- State (json:"state")
+- InstanceId (json:"instance_id")
+- InstanceType (json:"instance_type")
+- Scope (json:"scope")
+- SecurityEnabled (json:"security_enabled")
+
+来源文件 2:
+/home/lchych/go/pkg/mod/github.com/huaweicloud/huaweicloud-sdk-go-v3@v0.1.189/services/vpc/v3/model/model_create_sub_network_interface_option.go
+struct: CreateSubNetworkInterfaceOption
+字段列表:
+- VirsubnetId (json:"virsubnet_id")
+- VlanId (json:"vlan_id,omitempty")
+- ParentId (json:"parent_id")
+- Description (json:"description,omitempty")
+- Ipv6Enable (json:"ipv6_enable,omitempty")
+- PrivateIpAddress (json:"private_ip_address,omitempty")
+- Ipv6IpAddress (json:"ipv6_ip_address,omitempty")
+- SecurityGroups (json:"security_groups,omitempty")
+- ProjectId (json:"project_id,omitempty")
+- AllowedAddressPairs (json:"allowed_address_pairs,omitempty")
+
+来源文件 3:
+/home/lchych/go/pkg/mod/github.com/huaweicloud/huaweicloud-sdk-go-v3@v0.1.189/services/vpc/v3/model/model_batch_create_sub_network_interface_option.go
+struct: BatchCreateSubNetworkInterfaceOption
+字段列表:
+- VirsubnetId (json:"virsubnet_id")
+- ParentId (json:"parent_id")
+- SecurityGroups (json:"security_groups,omitempty")
+- Description (json:"description,omitempty")
+- Ipv6Enable (json:"ipv6_enable,omitempty")
+- ProjectId (json:"project_id,omitempty")
+- AllowedAddressPairs (json:"allowed_address_pairs,omitempty")

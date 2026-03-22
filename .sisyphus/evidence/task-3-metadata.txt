@@ -1,0 +1,14 @@
+=== RUN   TestGetInstanceID
+--- PASS: TestGetInstanceID (0.00s)
+=== RUN   TestGetInstanceType
+--- PASS: TestGetInstanceType (0.00s)
+=== RUN   TestGetZoneID
+--- PASS: TestGetZoneID (0.00s)
+=== RUN   TestGetRegionID
+--- PASS: TestGetRegionID (0.00s)
+=== RUN   TestGetVPCID
+--- PASS: TestGetVPCID (0.00s)
+=== RUN   TestGetVPCIDMissing
+--- PASS: TestGetVPCIDMissing (0.00s)
+PASS
+ok  	github.com/cilium/cilium/pkg/huaweicloud/metadata	0.036s

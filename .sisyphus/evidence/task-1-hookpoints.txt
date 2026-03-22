@@ -1,0 +1,24 @@
+/home/lchych/project/hw-sdk-cilium/cilium-health/launch/endpoint.go:	if option.Config.IPAM == ipamOption.IPAMENI || option.Config.IPAM == ipamOption.IPAMAlibabaCloud {
+/home/lchych/project/hw-sdk-cilium/daemon/cmd/ipam.go:			if option.Config.IPAM == ipamOption.IPAMENI || option.Config.IPAM == ipamOption.IPAMAlibabaCloud {
+/home/lchych/project/hw-sdk-cilium/daemon/cmd/ipam.go:		if option.Config.IPAM == ipamOption.IPAMENI || option.Config.IPAM == ipamOption.IPAMAlibabaCloud {
+/home/lchych/project/hw-sdk-cilium/daemon/cmd/ipam.go:		option.Config.IPAM == ipamOption.IPAMAlibabaCloud ||
+/home/lchych/project/hw-sdk-cilium/operator/cmd/flags.go:			case ipamOption.IPAMAlibabaCloud:
+/home/lchych/project/hw-sdk-cilium/operator/cmd/flags.go:			case ipamOption.IPAMENI, ipamOption.IPAMAzure, ipamOption.IPAMAlibabaCloud:
+/home/lchych/project/hw-sdk-cilium/operator/cmd/flags.go:		defaultIPAM = ipamOption.IPAMAlibabaCloud
+/home/lchych/project/hw-sdk-cilium/operator/cmd/flags.go:			if ipamFlagValue != ipamOption.IPAMAlibabaCloud {
+/home/lchych/project/hw-sdk-cilium/operator/cmd/provider_alibabacloud_register.go:	allocatorProviders[ipamOption.IPAMAlibabaCloud] = &alibabacloud.AllocatorAlibabaCloud{}
+/home/lchych/project/hw-sdk-cilium/operator/cmd/root.go:		ipamOption.IPAMAlibabaCloud:
+/home/lchych/project/hw-sdk-cilium/pkg/clustermesh/types/option.go:	if (c.ID&0x80) != 0 && (ipamMode == ipamOption.IPAMENI || ipamMode == ipamOption.IPAMAlibabaCloud || chainingMode == "aws-cni") {
+/home/lchych/project/hw-sdk-cilium/pkg/datapath/iptables/iptables.go:	if m.sharedCfg.IPAM == ipamOption.IPAMENI || m.sharedCfg.IPAM == ipamOption.IPAMAlibabaCloud {
+/home/lchych/project/hw-sdk-cilium/pkg/datapath/iptables/iptables.go:		m.sharedCfg.IPAM == ipamOption.IPAMAlibabaCloud:
+/home/lchych/project/hw-sdk-cilium/pkg/datapath/orchestrator/localnodeconfig.go:		EnableLocalNodeRoute:         config.EnableLocalNodeRoute && config.IPAM != ipamOption.IPAMENI && config.IPAM != ipamOption.IPAMAzure && config.IPAM != ipamOption.IPAMAlibabaCloud,
+/home/lchych/project/hw-sdk-cilium/pkg/endpoint/endpoint.go:	if option.Config.IPAM == ipamOption.IPAMENI || option.Config.IPAM == ipamOption.IPAMAzure || option.Config.IPAM == ipamOption.IPAMAlibabaCloud {
+/home/lchych/project/hw-sdk-cilium/pkg/ipam/crd.go:	case ipamOption.IPAMAlibabaCloud:
+/home/lchych/project/hw-sdk-cilium/pkg/ipam/crd.go:		if n.conf.IPAMMode() == ipamOption.IPAMENI || n.conf.IPAMMode() == ipamOption.IPAMAzure || n.conf.IPAMMode() == ipamOption.IPAMAlibabaCloud {
+/home/lchych/project/hw-sdk-cilium/pkg/ipam/ipam.go:	case ipamOption.IPAMCRD, ipamOption.IPAMENI, ipamOption.IPAMAzure, ipamOption.IPAMAlibabaCloud:
+/home/lchych/project/hw-sdk-cilium/pkg/ipam/option/option.go:	IPAMAlibabaCloud = "alibabacloud"
+/home/lchych/project/hw-sdk-cilium/pkg/ipam/option/option.go:	// IPAMAlibabaCloud is the value to select the AlibabaCloud ENI IPAM plugin for option.IPAM
+/home/lchych/project/hw-sdk-cilium/pkg/metrics/features/metrics.go:		ipamOption.IPAMAlibabaCloud,
+/home/lchych/project/hw-sdk-cilium/pkg/nodediscovery/nodediscovery.go:	case ipamOption.IPAMAlibabaCloud:
+/home/lchych/project/hw-sdk-cilium/pkg/option/config.go:	if c.IPAMMode() == ipamOption.IPAMENI || c.IPAMMode() == ipamOption.IPAMAlibabaCloud {
+/home/lchych/project/hw-sdk-cilium/plugins/cilium-cni/cmd/cmd.go:		case ipamOption.IPAMENI, ipamOption.IPAMAzure, ipamOption.IPAMAlibabaCloud:

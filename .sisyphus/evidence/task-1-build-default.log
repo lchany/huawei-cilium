@@ -1,0 +1,8 @@
+go: inconsistent vendoring in /home/lchych/project/hw-sdk-cilium:
+	github.com/json-iterator/go@v1.1.13-0.20220915233716-71ac16282d12: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
+	github.com/huaweicloud/huaweicloud-sdk-go-v3@v0.1.189: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
+	github.com/json-iterator/go@v1.1.12: is marked as explicit in vendor/modules.txt, but not explicitly required in go.mod
+
+	To ignore the vendor directory, use -mod=readonly or -mod=mod.
+	To sync the vendor directory, run:
+		go mod vendor
