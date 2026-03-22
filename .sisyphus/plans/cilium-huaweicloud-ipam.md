@@ -902,19 +902,19 @@ Wave FINAL（所有任务完成后 — 独立审查，4 路并行）:
 
 ## Final Verification Wave
 
-- [ ] F1. **计划合规审计** — `oracle`
+- [x] F1. **计划合规审计** — `oracle`
   逐项检查计划的 Must Have / Must NOT Have。验证每个交付物的实现文件存在。检查 `.sisyphus/evidence/` 下的证据文件。对比交付物与计划。
   输出: `Must Have [N/N] | Must NOT Have [N/N] | Tasks [N/N] | VERDICT: APPROVE/REJECT`
 
-- [ ] F2. **代码质量审查** — `unspecified-high`
+- [x] F2. **代码质量审查** — `unspecified-high`
   运行 `go build ./...` + `go vet ./pkg/huaweicloud/...` + `go test ./pkg/huaweicloud/... -count=1`。审查所有变更文件：检查 `as any`、空 catch、console.log、注释掉的代码、未使用 import。检查 AI 生成代码常见问题：过度注释、过度抽象、泛化命名。
   输出: `Build [PASS/FAIL] | Vet [PASS/FAIL] | Tests [N pass/N fail] | Files [N clean/N issues] | VERDICT`
 
-- [ ] F3. **真实 QA 验证** — `unspecified-high`
+- [x] F3. **真实 QA 验证** — `unspecified-high`
   从干净状态开始。执行每个任务的 QA 场景。测试跨任务集成。保存到 `.sisyphus/evidence/final-qa/`。
   输出: `Scenarios [N/N pass] | Integration [N/N] | VERDICT`
 
-- [ ] F4. **范围一致性检查** — `deep`
+- [x] F4. **范围一致性检查** — `deep`
   对每个任务：读"What to do"，读实际 diff。验证 1:1 对应 —— 计划中的一切都已构建，未构建计划外内容。检查 Must NOT 合规。检测跨任务文件污染。
   输出: `Tasks [N/N compliant] | Contamination [CLEAN/N issues] | VERDICT`
 
