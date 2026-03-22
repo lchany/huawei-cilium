@@ -1,0 +1,17 @@
+/home/lchych/project/hw-sdk-cilium/cilium-health/launch/endpoint.go
+/home/lchych/project/hw-sdk-cilium/daemon/cmd/ipam.go
+/home/lchych/project/hw-sdk-cilium/operator/cmd/flags.go
+/home/lchych/project/hw-sdk-cilium/operator/cmd/provider_alibabacloud_register.go
+/home/lchych/project/hw-sdk-cilium/operator/cmd/root.go
+/home/lchych/project/hw-sdk-cilium/pkg/clustermesh/types/option.go
+/home/lchych/project/hw-sdk-cilium/pkg/clustermesh/types/option_test.go
+/home/lchych/project/hw-sdk-cilium/pkg/datapath/iptables/iptables.go
+/home/lchych/project/hw-sdk-cilium/pkg/datapath/orchestrator/localnodeconfig.go
+/home/lchych/project/hw-sdk-cilium/pkg/endpoint/endpoint.go
+/home/lchych/project/hw-sdk-cilium/pkg/ipam/crd.go
+/home/lchych/project/hw-sdk-cilium/pkg/ipam/ipam.go
+/home/lchych/project/hw-sdk-cilium/pkg/ipam/option/option.go
+/home/lchych/project/hw-sdk-cilium/pkg/metrics/features/metrics.go
+/home/lchych/project/hw-sdk-cilium/pkg/nodediscovery/nodediscovery.go
+/home/lchych/project/hw-sdk-cilium/pkg/option/config.go
+/home/lchych/project/hw-sdk-cilium/plugins/cilium-cni/cmd/cmd.go

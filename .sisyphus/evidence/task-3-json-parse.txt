@@ -1,0 +1,4 @@
+=== RUN   TestGetRegionID
+--- PASS: TestGetRegionID (0.00s)
+PASS
+ok  	github.com/cilium/cilium/pkg/huaweicloud/metadata	0.018s
