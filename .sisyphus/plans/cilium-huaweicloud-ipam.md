@@ -782,7 +782,7 @@ Wave FINAL（所有任务完成后 — 独立审查，4 路并行）:
   - Files: `pkg/ipam/allocator/huaweicloud/*, operator/cmd/provider_huaweicloud_register.go, operator/cmd/provider_huaweicloud_flags.go`
   - Pre-commit: `go test ./pkg/ipam/allocator/huaweicloud/...`
 
-- [ ] 10. 16 个 Cilium 注册点修改
+- [x] 10. 16 个 Cilium 注册点修改
 
   **What to do**:
   - 使用 `lsp_find_references` 和 `ast_grep_search` 搜索 `IPAMAlibabaCloud` 确认所有注册点
