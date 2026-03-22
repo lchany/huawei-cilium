@@ -57,3 +57,10 @@
 - 现象: 新建文件出现注释（含普通说明注释）会触发 comment/docstring hook。
 - 处理: 删除所有非必要注释，仅保留代码本身；最终文件改为无注释实现。
 - 影响: 代码可正常构建测试通过，但后续新增文件时需要优先以“自解释代码”替代注释。
+
+## [2026-03-22] Task 10: 发现的问题
+
+### 问题 8: 当前 LSP workspace 仍未纳入该仓库
+- 现象: 对本次修改文件执行 `lsp_diagnostics` 统一返回 `No active builds contain ... consider opening a new workspace folder containing it`。
+- 处理: 保留这一步结果作为记录，再用 `go build -mod=mod` 对变更包与 `./pkg/...`、`./operator/...` 做编译兜底验证。
+- 影响: 本次能确认代码编译通过，但 LSP“干净”状态受外层 workspace 配置限制，非源码本身错误。
