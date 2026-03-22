@@ -13,6 +13,7 @@ import (
 	alibabaCloudTypes "github.com/cilium/cilium/pkg/alibabacloud/eni/types"
 	eniTypes "github.com/cilium/cilium/pkg/aws/eni/types"
 	azureTypes "github.com/cilium/cilium/pkg/azure/types"
+	huaweicloudTypes "github.com/cilium/cilium/pkg/huaweicloud/eni/types"
 	ipamTypes "github.com/cilium/cilium/pkg/ipam/types"
 	"github.com/cilium/cilium/pkg/node/addressing"
 )
@@ -384,6 +385,11 @@ type NodeSpec struct {
 	// +kubebuilder:validation:Optional
 	AlibabaCloud alibabaCloudTypes.Spec `json:"alibaba-cloud,omitempty"`
 
+	// HuaweiCloud contains the HuaweiCloud Sub-ENI specific parameters
+	//
+	// +kubebuilder:validation:Optional
+	HuaweiCloud *huaweicloudTypes.Spec `json:"huaweicloud,omitempty"`
+
 	// IPAM is the address management specification. This section can be
 	// populated by a user or it can be automatically populated by an IPAM
 	// operator.
@@ -441,6 +447,11 @@ type NodeStatus struct {
 	//
 	// +kubebuilder:validation:Optional
 	AlibabaCloud alibabaCloudTypes.ENIStatus `json:"alibaba-cloud,omitempty"`
+
+	// HuaweiCloud contains the HuaweiCloud Sub-ENI specific parameters
+	//
+	// +kubebuilder:validation:Optional
+	HuaweiCloud *huaweicloudTypes.ENIStatus `json:"huaweicloud,omitempty"`
 }
 
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
