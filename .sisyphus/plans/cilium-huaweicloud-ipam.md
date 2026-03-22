@@ -854,7 +854,7 @@ Wave FINAL（所有任务完成后 — 独立审查，4 路并行）:
   - Files: 14 个注册点文件（2 个已在之前任务完成）
   - Pre-commit: `go build ./...`
 
-- [ ] 11. 全量编译 + 回归测试 + CRD 代码生成验证
+- [x] 11. 全量编译 + 回归测试 + CRD 代码生成验证
 
   **What to do**:
   - 确认 CRD 代码生成完整（`make generate` 如果 Task 2 未运行）
