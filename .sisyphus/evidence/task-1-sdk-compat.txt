@@ -1,0 +1,6 @@
+=== go.mod HuaweiCloud entry ===
+	github.com/huaweicloud/huaweicloud-sdk-go-v3 v0.1.189 // indirect
+
+=== Build summary ===
+go build ./... rc=1 (log: task-1-build-default.log)
+GOFLAGS=-mod=mod go build ./... rc=0 (log: task-1-build-mod.log)

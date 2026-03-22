@@ -1,0 +1,10 @@
+=== RUN   TestSubENIForeachAddress
+--- PASS: TestSubENIForeachAddress (0.00s)
+=== RUN   TestSubENIForeachAddress_EmptyIP
+--- PASS: TestSubENIForeachAddress_EmptyIP (0.00s)
+=== RUN   TestDeepCopy_SubENI
+--- PASS: TestDeepCopy_SubENI (0.00s)
+=== RUN   TestSubENIInterfaceID
+--- PASS: TestSubENIInterfaceID (0.00s)
+PASS
+ok  	github.com/cilium/cilium/pkg/huaweicloud/eni/types	0.013s
