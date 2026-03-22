@@ -25,6 +25,8 @@ import (
 	azureTypes "github.com/cilium/cilium/pkg/azure/types"
 	"github.com/cilium/cilium/pkg/controller"
 	"github.com/cilium/cilium/pkg/defaults"
+	huaweiCloudTypes "github.com/cilium/cilium/pkg/huaweicloud/eni/types"
+	huaweiCloudMetadata "github.com/cilium/cilium/pkg/huaweicloud/metadata"
 	"github.com/cilium/cilium/pkg/identity"
 	ipamOption "github.com/cilium/cilium/pkg/ipam/option"
 	ciliumv2 "github.com/cilium/cilium/pkg/k8s/apis/cilium.io/v2"
@@ -586,6 +588,35 @@ func (n *NodeDiscovery) mutateNodeResource(nodeResource *ciliumv2.CiliumNode, ln
 				nodeResource.Spec.IPAM.PreAllocate = c.IPAM.PreAllocate
 			}
 		}
+
+	case ipamOption.IPAMHuaweiCloud:
+		nodeResource.Spec.HuaweiCloud = &huaweiCloudTypes.Spec{}
+
+		huaweiInstanceID, err := huaweiCloudMetadata.GetInstanceID(context.TODO())
+		if err != nil {
+			log.WithError(err).Fatal("Unable to retrieve InstanceID of own ECS instance")
+		}
+		if huaweiInstanceID == "" {
+			return errors.New("InstanceID of own ECS instance is empty")
+		}
+
+		huaweiInstanceType, err := huaweiCloudMetadata.GetInstanceType(context.TODO())
+		if err != nil {
+			log.WithError(err).Fatal("Unable to retrieve InstanceType of own ECS instance")
+		}
+		huaweiVPCID, err := huaweiCloudMetadata.GetVPCID(context.TODO())
+		if err != nil {
+			log.WithError(err).Fatal("Unable to retrieve VPC ID of own ECS instance")
+		}
+		huaweiZoneID, err := huaweiCloudMetadata.GetZoneID(context.TODO())
+		if err != nil {
+			log.WithError(err).Fatal("Unable to retrieve Zone ID of own ECS instance")
+		}
+
+		nodeResource.Spec.InstanceID = huaweiInstanceID
+		nodeResource.Spec.HuaweiCloud.InstanceType = huaweiInstanceType
+		nodeResource.Spec.HuaweiCloud.VPCID = huaweiVPCID
+		nodeResource.Spec.HuaweiCloud.AvailabilityZone = huaweiZoneID
 	}
 
 	return nil

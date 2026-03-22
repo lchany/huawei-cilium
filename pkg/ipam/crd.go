@@ -316,7 +316,7 @@ func (n *nodeStore) hasMinimumIPsInPool(localNodeStore *node.LocalNodeStore) (mi
 			minimumReached = true
 		}
 
-		if n.conf.IPAMMode() == ipamOption.IPAMENI || n.conf.IPAMMode() == ipamOption.IPAMAzure || n.conf.IPAMMode() == ipamOption.IPAMAlibabaCloud {
+		if n.conf.IPAMMode() == ipamOption.IPAMENI || n.conf.IPAMMode() == ipamOption.IPAMAzure || n.conf.IPAMMode() == ipamOption.IPAMAlibabaCloud || n.conf.IPAMMode() == ipamOption.IPAMHuaweiCloud {
 			if !n.autoDetectIPv4NativeRoutingCIDR(localNodeStore) {
 				minimumReached = false
 			}
@@ -792,6 +792,19 @@ func (a *crdAllocator) buildAllocationResult(ip net.IP, ipInfo *ipamTypes.Alloca
 			return
 		}
 		return nil, fmt.Errorf("unable to find ENI %s", ipInfo.Resource)
+
+	case ipamOption.IPAMHuaweiCloud:
+		if a.store.ownNode.Status.HuaweiCloud != nil {
+			for _, subENI := range a.store.ownNode.Status.HuaweiCloud.SubENIs {
+				if subENI.ID != ipInfo.Resource {
+					continue
+				}
+				result.PrimaryMAC = subENI.MACAddress
+				result.InterfaceNumber = "0"
+				return
+			}
+		}
+		return nil, fmt.Errorf("unable to find Sub-ENI %s", ipInfo.Resource)
 	}
 
 	return
