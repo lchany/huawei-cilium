@@ -120,3 +120,12 @@
 4. 在当前仓库继续使用 `-mod=mod` 进行构建验证可稳定通过：
    - `go build -mod=mod ./pkg/huaweicloud/api/...`
    - `go test -mod=mod ./pkg/huaweicloud/api/... -count=1`
+
+## [2026-03-22] Task 10: AlibabaCloud 引用位点补齐 HuaweiCloud
+
+### 关键发现
+1. 这批补点里真正需要修改的是 14 个文件、20 个逻辑位置；`pkg/nodediscovery/nodediscovery.go` 额外需要补 2 个 import，因此总变更文件数仍是 14。
+2. `pkg/datapath/iptables/iptables.go:1085` 是 `switch { case 条件链: }` 形式，不是普通 `switch value`，补 HuaweiCloud 时要继续挂在同一条布尔 case 链末尾。
+3. `pkg/ipam/crd.go` 的 HuaweiCloud 路由信息分支目前只能稳定回填 `PrimaryMAC` 与固定 `InterfaceNumber="0"`；网关不能复用 AlibabaCloud 的 CIDR 推导逻辑。
+4. `pkg/nodediscovery/nodediscovery.go` 的 `switch` 各 `case` 共享作用域；新增 HuaweiCloud case 时若继续复用 `instanceID` / `instanceType` / `vpcID` / `zoneID` 的 `:=`，会触发重复声明问题，需改成独立变量名。
+5. 在先构建变更子包预热缓存后，`go build -mod=mod ./pkg/...` 与 `go build -mod=mod ./operator/...` 可以完成通过。

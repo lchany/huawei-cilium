@@ -10,6 +10,7 @@ package v2
 
 import (
 	models "github.com/cilium/cilium/api/v1/models"
+	huaweicloudTypes "github.com/cilium/cilium/pkg/huaweicloud/eni/types"
 	v1 "github.com/cilium/cilium/pkg/k8s/slim/k8s/apis/meta/v1"
 	api "github.com/cilium/cilium/pkg/policy/api"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -1340,6 +1341,11 @@ func (in *NodeSpec) DeepCopyInto(out *NodeSpec) {
 	out.Azure = in.Azure
 	in.AlibabaCloud.DeepCopyInto(&out.AlibabaCloud)
 	in.IPAM.DeepCopyInto(&out.IPAM)
+	if in.HuaweiCloud != nil {
+		in, out := &in.HuaweiCloud, &out.HuaweiCloud
+		*out = new(huaweicloudTypes.Spec)
+		(*in).DeepCopyInto(*out)
+	}
 	return
 }
 
@@ -1360,6 +1366,11 @@ func (in *NodeStatus) DeepCopyInto(out *NodeStatus) {
 	in.Azure.DeepCopyInto(&out.Azure)
 	in.IPAM.DeepCopyInto(&out.IPAM)
 	in.AlibabaCloud.DeepCopyInto(&out.AlibabaCloud)
+	if in.HuaweiCloud != nil {
+		in, out := &in.HuaweiCloud, &out.HuaweiCloud
+		*out = new(huaweicloudTypes.ENIStatus)
+		(*in).DeepCopyInto(*out)
+	}
 	return
 }
 
